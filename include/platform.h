@@ -3,6 +3,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+/*
+ * Platform abstraction layer used by shared app modules.
+ * Host and embedded targets provide different implementations.
+ */
 uint32_t platform_time_ms(void);
 void platform_sleep_ms(uint32_t duration_ms);
 

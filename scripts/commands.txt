@@ -1,3 +1,8 @@
+# ---------------------------------------------------------------
+# INTERVIEW NOTE: Do not modify this file.
+# Sample input data for host runs — not part of any interview task.
+# ---------------------------------------------------------------
+
 # Example command script
 SET_SPEED 40
 SET_SPEED 80

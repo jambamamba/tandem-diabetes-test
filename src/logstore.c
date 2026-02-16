@@ -2,6 +2,17 @@
 
 #include "platform.h"
 
+/* ---------------------------------------------------------------
+ * INTERVIEW NOTE: Read for context, but you will not need to
+ * modify this file. Interview tasks focus on app_init() in app.c.
+ * --------------------------------------------------------------- */
+
+/*
+ * Fixed-size circular buffer for telemetry entries.
+ * Entries accumulate in memory and are flushed in batches
+ * through platform_store_write() to reduce I/O frequency.
+ * Capacity: 64 entries before auto-flush.
+ */
 #define LOGSTORE_CAPACITY 64
 
 static log_entry_t log_buffer[LOGSTORE_CAPACITY];

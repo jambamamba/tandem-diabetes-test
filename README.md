@@ -1,65 +1,52 @@
-# Embedded Buildchain Interview Codebase
+# Embedded Buildchain Interview Exercise
 
-Small embedded C firmware project with modular structure (comms, pump control, algorithm, logging/store) and two build targets:
+This repo models a pump controller with separate modules and two build targets.
 
-- `host_runner` for a desktop simulation
-- `firmware.elf` + `firmware.bin` for an embedded-style build
+## Candidate Onboarding (Start Here)
 
-## Requirements
+### Repo Map
 
-- CMake 3.20+
-- C compiler (GCC/Clang on macOS, MSVC or MinGW/LLVM on Windows)
-- `objcopy` or `llvm-objcopy` (for generating `firmware.bin`)
-- Build tool: `make` or `ninja` (or Visual Studio generator on Windows)
+**You'll work in these:**
+- `src/` — Application logic (platform-agnostic C modules)
+- `include/` — Header files defining each module's API
+- `.github/` — CI workflow definitions (CI will run on push)
+- `CMakeLists.txt` — Build configuration for both targets
 
-## Build
+**Context / reference only:**
+- `platforms/host/` — Desktop simulation of the platform API (how the host target wires time, UART, storage)
+- `platforms/embedded/` — Embedded-target stubs of the same platform API
+- `scripts/` — Sample input data for host runs (no need to read or modify)
 
-```
-cmake -S . -B build
-cmake --build build
-```
+### 1) Build & Run (2 Minutes)
 
-Artifacts:
-- `build/host_runner`
-- `build/firmware.elf`
-- `build/firmware.bin` (if `objcopy` is available)
-
-## Run the Host Simulation
-
-```
-./build/host_runner --steps 50
+```bash
+cmake -S . -B build && cmake --build build
+./build/host_runner --steps 25 --script scripts/commands.txt
 ```
 
-Optional command script:
+You'll see pump telemetry scrolling in the terminal.That means it worked.
 
-```
-./build/host_runner --script scripts/commands.txt
-```
+**The build produces two targets:**. 
+1. `host_runner` (desktop, what you just ran). 
+2. `firmware.elf` (embedded-style). Both are defined in `CMakeLists.txt`.
 
-Script format (one per line):
+  
+### 2) Read These to Orient (10 Minutes)
 
-```
-SET_SPEED 50
-STOP
-```
+1. `src/app.c` — Start here. Shows the full control-loop: how modules connect each tick.
+2. `include/platform.h` — The API boundary between shared logic and platform-specific code. This is *why* there are two build targets.
+3. `src/pump.c`, `src/algo.c`, `src/comms.c`, `src/logstore.c` — One module per concern. Skim the function signatures to see what each does.
 
-The host simulation writes binary log entries to `host_logs.bin` in the current working directory.
+**Skip for now:** `platforms/host/` and `platforms/embedded/` implement `platform.h` per target — read only if a task takes you there.  
 
-## Windows Notes
+**Do not modify:** `build/` and `build_ci_check/` are generated output.  
 
-- Recommended toolchain: Visual Studio 2022 Build Tools (MSVC).
-- If you use a Visual Studio generator:
+**Optional deep-dive:** [design_docs/design.md](design_docs/design.md) covers the control loop, command protocol, and code-change entry points. Not required.
 
-```
-cmake -S . -B build -G "Visual Studio 17 2022"
-cmake --build build --config Release
-```
+## Local Build (if Codespaces is unavailable)
 
-- `firmware.bin` is created only if `objcopy` or `llvm-objcopy` is available.
+> The Codespace has all dependencies pre-installed. This section is only needed if you're running locally.
 
-## Project Layout
-
-- `include/` — public headers
-- `src/` — common modules (comms, pump, algorithm, logging, app)
-- `platforms/host/` — host simulation entry + platform bindings
-- `platforms/embedded/` — embedded target entry + stubs
+- CMake 3.20+, GCC or Clang, `make` or `ninja`
+- CI runs on Linux — local builds on macOS/Linux match closest
+- Windows: use GCC/Clang (MSVC is not supported)

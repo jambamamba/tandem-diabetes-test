@@ -3,6 +3,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+/*
+ * Buffered telemetry store.
+ * Entries are batched in memory and flushed through `platform_store_write`.
+ */
 typedef struct {
   uint32_t time_ms;
   int target_speed;

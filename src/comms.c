@@ -2,10 +2,22 @@
 
 #include "platform.h"
 
+/* ---------------------------------------------------------------
+ * INTERVIEW NOTE: Read for context, but you will not need to
+ * modify this file. Interview tasks focus on app_init() in app.c.
+ * --------------------------------------------------------------- */
+
+/*
+ * Byte parser for a minimal command protocol.
+ * Reads one byte at a time from platform_uart_recv().
+ * SET_SPEED is a two-byte sequence (opcode + value);
+ * STOP is a single byte. The parser is stateful to handle
+ * the multi-byte case.
+ */
 static uint8_t pending_cmd = 0;
 
 void comms_init(void) {
-  pending_cmd = 0;
+  pending_cmd = 0;  /* Reset parser state */
 }
 
 int comms_poll(command_t *out_cmd) {

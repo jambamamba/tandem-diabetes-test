@@ -1,0 +1,10 @@
+{
+  "name": "embedded-buildchain",
+  "image": "mcr.microsoft.com/devcontainers/cpp:1-ubuntu-24.04",
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": ["pomdtr.excalidraw-editor"]
+    }
+  }
+}

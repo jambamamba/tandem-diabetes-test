@@ -2,6 +2,10 @@
 
 #include <stdint.h>
 
+/*
+ * Command parser interface.
+ * Converts bytes from `platform_uart_recv` into structured commands.
+ */
 typedef enum {
   CMD_NONE = 0,
   CMD_SET_SPEED = 1,

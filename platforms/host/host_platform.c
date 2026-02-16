@@ -1,3 +1,8 @@
+/* ---------------------------------------------------------------
+ * INTERVIEW NOTE: Do not modify this file.
+ * This is the host platform wiring — not part of any interview task.
+ * --------------------------------------------------------------- */
+
 #include "platform.h"
 
 #include "comms.h"
@@ -13,6 +18,13 @@
 #include <time.h>
 #endif
 
+/*
+ * Host implementation of the platform layer:
+ * - time/sleep from OS clocks
+ * - UART emulation from queued script commands
+ * - binary log persistence to host_logs.bin
+ * - tagged console logging
+ */
 #define RX_BUFFER_SIZE 512
 
 static uint8_t rx_buffer[RX_BUFFER_SIZE];
@@ -93,6 +105,7 @@ void host_platform_init(const char *script_path) {
   if (script_path && script_path[0] != '\0') {
     load_script_file(script_path);
   } else {
+    /* Keep host behavior deterministic when no script is provided. */
     load_default_script();
   }
 }

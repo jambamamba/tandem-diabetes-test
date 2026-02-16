@@ -1,8 +1,17 @@
+/* ---------------------------------------------------------------
+ * INTERVIEW NOTE: Do not modify this file.
+ * This is the embedded platform wiring — not part of any interview task.
+ * --------------------------------------------------------------- */
+
 #include "platform.h"
 
 #include <stdarg.h>
 #include <stdio.h>
 
+/*
+ * Stubbed embedded platform layer for interview portability.
+ * No real UART/storage/logging side effects are performed here.
+ */
 static uint32_t fake_time_ms = 0;
 
 uint32_t platform_time_ms(void) {

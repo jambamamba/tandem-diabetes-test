@@ -2,10 +2,20 @@
 
 #include "platform.h"
 
+/* ---------------------------------------------------------------
+ * INTERVIEW NOTE: Read for context
+ * --------------------------------------------------------------- */
+
+/*
+ * Simple triangular-wave target profile.
+ * Generates a speed target that ramps 0 → 100 over 10 seconds,
+ * then 100 → 0 over 10 seconds, repeating.
+ * Used in auto mode when no manual command is active.
+ */
 static uint32_t start_ms = 0;
 
 void algo_init(void) {
-  start_ms = platform_time_ms();
+  start_ms = platform_time_ms();  /* Capture baseline for elapsed-time calc */
 }
 
 int algo_step(void) {

@@ -1,3 +1,8 @@
+/* ---------------------------------------------------------------
+ * INTERVIEW NOTE: Do not modify this file.
+ * This is the host platform wiring — not part of any interview task.
+ * --------------------------------------------------------------- */
+
 #include "app.h"
 #include "host_platform.h"
 #include "logstore.h"
@@ -7,6 +12,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+/*
+ * Host simulation entrypoint.
+ * Runs the shared app loop for N steps and uses host platform adapters.
+ */
 static void print_usage(const char *prog) {
   printf("Usage: %s [--steps N] [--script path]\n", prog);
 }
